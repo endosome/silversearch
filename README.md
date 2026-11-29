@@ -6,14 +6,37 @@ Silversearch is a plug for [Silverbullet](https://silverbullet.md/) implementing
 ## Installation
 Silversearch is part of the [`Std`](https://silverbullet.md/Repositories/Std) repostitory and can by installed using the [Library Manager](https://silverbullet.md/Library%20Manager). You will have to navigate to `Library/Std/Pages/Library Manager` in *your* space and look for Silversearch under the available libraries and press `Install`.
 
-To use this fork, follow these steps:
-1. Open SilverBullet.
-2. Run **`Configuration: Open`** from the command palette.
-3. Go to **Libraries**.
-4. Click **Install from URI**.
-5. Enter `ghr:endosome/silversearch@edge/PLUG.md`.
-6. Click **Install**.
-7. If needed, run **`System: Reload`**.
+To use this fork on SilverBullet 3 (tested on 3.0.1), install it through the UI:
+1. Open SilverBullet and run **`Library: Manager`** from the command palette (Workbench, **Libraries**).
+2. Click **Install...** and enter the URI of a release, for example `ghr:endosome/silversearch@1.3.3/PLUG.md`.
+3. Reload the page twice (the first load may still serve the cached client).
+
+Pin a release tag. `ghr:endosome/silversearch@edge/PLUG.md` follows the latest build of `main` and can change under you. To update, use the library's row menu **Update**, or **Remove** and install the new tag; the library lands in `Library/endosome/Silversearch`.
+
+### Using Silversearch instead of SilverBullet 3's search
+SilverBullet 3 always runs its own server-side full-text search and has no switch for it. To make Silversearch the search of your space, hide the built-in command and give Silversearch its key in a Library page (the key of `Silversearch: Search` is `Ctrl-s`/`Cmd-s`, which is also the save shortcut of browsers, so many people rebind it):
+
+````markdown
+---
+tags: meta
+---
+```space-lua
+-- priority: -10
+command.update { name = "Space: Search", key = "", mac = "", hide = true }
+command.update { name = "Silversearch: Search", key = "Ctrl-Shift-f", mac = "Cmd-Shift-f" }
+
+-- the search button of the action bar opens the built-in search: drop it
+local kept = {}
+for _, button in ipairs(config.get("actionButtons", {})) do
+  if button.command ~= "Space: Search" then
+    table.insert(kept, button)
+  end
+end
+config.set("actionButtons", kept)
+```
+````
+
+The server index stays on (`search.find` from Lua still uses it); only the client side is hidden. The first search in a fresh browser waits for Silversearch to index the space.
 
 ## Usage
 You can open the search dialog using the `Silversearch: Search` command (`Ctrl-s`/`Cmd-s`). Simply start typing to begin your search, helpful tips for refining your searches will appear at the start. If Silversearch is missing the most up-to-date content, you can rebuild the search database using the `Silversearch: Reindex` command. If you rebuild Silverbullets index, Silversearch will also rebuild, so there is no need to run both commands. The `Silversearch: Clear History` command is used to clear the search history.
@@ -21,6 +44,8 @@ You can open the search dialog using the `Silversearch: Search` command (`Ctrl-s
 Indexing for documents isn't handled by Silversearch, but by other plugs or Space Lua. You can install the following plugs to index specific documents.
 
 - [Silverbullet PDF](https://github.com/MrMugame/silverbullet-pdf): Will index text content from PDFs using PDF.js
+
+A search term longer than 100 characters in the matched text (base64 blobs, minified JSON) is left out of the highlighting, because Firefox refuses to compile a regular expression containing one (`regexp too big`); fixed in 1.3.3.
 
 Files that match the `ignore` setting, and documents of a type no installed plug indexes (html, json, audio, ...), are skipped without a warning. A reindex ends with one line in the browser console that counts the indexed, ignored and skipped files.
 
