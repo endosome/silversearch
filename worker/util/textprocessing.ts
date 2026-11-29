@@ -4,22 +4,9 @@ import { getPlugConfig } from "./settings";
 import { removeDiacritics } from "./utils";
 import { ResultExcerpt, SearchMatch } from "../../shared/global";
 
-function escapeRegExp(string: string) {
-    return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
+import { escapeRegExp, stringsToRegex } from "./regex";
 
-export function stringsToRegex(strings: string[]): RegExp {
-    if (!strings.length) return /^$/g;
-
-    // sort strings by decreasing length, so that longer strings are matched first
-    strings.sort((a, b) => b.length - a.length);
-
-    const joined = `(${strings
-        .map(s => `\\b${escapeRegExp(s)}\\b|${escapeRegExp(s)}`)
-        .join('|')})`;
-
-    return new RegExp(`${joined}`, 'gui');
-}
+export { stringsToRegex };
 
 function processTextForDisplay(text: string, options: { renderLineReturnInExcerpts: boolean }): string {
     text = escapeHTML(text);
