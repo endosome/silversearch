@@ -6,6 +6,7 @@
 
 :where(html) {
     --ui-font: Inter, system-ui, sans-serif;
+    --editor-monospace-font: "iA-Mono", "Menlo", monospace;
     --ui-radius-md: 8px;
     --ui-radius-xl: 12px;
     --ui-radius-pill: 99px;
@@ -64,4 +65,8 @@ body {
 body {
     margin: 0;
     font-family: var(--ui-font);
+}
+
+code {
+    font-family: var(--editor-monospace-font);
 }

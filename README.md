@@ -8,7 +8,7 @@ Silversearch is part of the [`Std`](https://silverbullet.md/Repositories/Std) re
 
 To use this fork on SilverBullet 3 (tested on 3.0.1), install it through the UI:
 1. Open SilverBullet and run **`Library: Manager`** from the command palette (Workbench, **Libraries**).
-2. Click **Install...** and enter the URI of a release, for example `ghr:endosome/silversearch@1.3.3/PLUG.md`.
+2. Click **Install...** and enter the URI of a release, for example `ghr:endosome/silversearch@1.3.4/PLUG.md`.
 3. Reload the page twice (the first load may still serve the cached client).
 
 Pin a release tag. `ghr:endosome/silversearch@edge/PLUG.md` follows the latest build of `main` and can change under you. To update, use the library's row menu **Update**, or **Remove** and install the new tag; the library lands in `Library/endosome/Silversearch`.
@@ -46,6 +46,8 @@ Indexing for documents isn't handled by Silversearch, but by other plugs or Spac
 - [Silverbullet PDF](https://github.com/MrMugame/silverbullet-pdf): Will index text content from PDFs using PDF.js
 
 A search term longer than 100 characters in the matched text (base64 blobs, minified JSON) is left out of the highlighting, because Firefox refuses to compile a regular expression containing one (`regexp too big`); fixed in 1.3.3.
+
+The search dialog uses SilverBullet's fonts (Inter, iA Writer Mono, or the fonts the theme and the space choose). SilverBullet 3 no longer gives a panel its fonts, so the dialog copies them from the main page; fixed in 1.3.4.
 
 Files that match the `ignore` setting, and documents of a type no installed plug indexes (html, json, audio, ...), are skipped without a warning. A reindex ends with one line in the browser console that counts the indexed, ignored and skipped files.
 
